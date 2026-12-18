@@ -104,7 +104,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 
 ## Fase 8 — Rilis (17–18 Des)
 - [x] `scripts/seed.ts`: akun demo + 3 proyek (PRD bagian 10)
-- [ ] `.github/workflows/keepalive.yml` aktif; secret GitHub terisi; jalankan manual sekali
+- [x] `.github/workflows/keepalive.yml` aktif; secret GitHub terisi; jalankan manual sekali
 - [ ] README lengkap
 - [ ] Jalankan skill **cek-sebelum-submit**; perbaiki temuan
 - [ ] Rekam video demo (PRD bagian 11), unggah ke Drive (akses viewer)
