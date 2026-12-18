@@ -59,7 +59,7 @@ Rincian per tugas ada di [docs/TASKS.md](docs/TASKS.md).
 - **react-hook-form** + **zod** untuk validasi; **date-fns** (locale Indonesia)
 - **Midtrans Snap** (sandbox) untuk pembayaran online
 - **Vitest** untuk unit test
-- Hosting: Vercel (region Singapura) dan Supabase (Singapura)
+- Hosting: Vercel (region Mumbai, `bom1`) dan Supabase (Mumbai), berdekatan agar cepat
 
 Tidak memakai template UI atau website builder.
 
