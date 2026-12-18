@@ -24,6 +24,9 @@ import { Timeline } from "@/components/shared/timeline";
 import { ContractArticles } from "@/components/shared/contract-articles";
 import { AcceptContractForm } from "@/components/client/accept-contract-form";
 import { DeliverableStep } from "@/components/client/deliverable-step";
+import { PaymentStep } from "@/components/client/payment-step";
+import { DownloadStep } from "@/components/client/download-step";
+import { getFreelancerBankAccount, getPayments, getProjectBilling } from "@/lib/payment-access";
 
 /**
  * Halaman klien (tanpa login). URL berisi token rahasia, jadi:
@@ -62,6 +65,18 @@ export default async function ClientProjectPage({ params }: PageProps<"/p/[token
     showDeliverables ? getClientDeliverables(project.id) : Promise.resolve([]),
     showDeliverables ? getRevisionRequests(project.id) : Promise.resolve([]),
   ]);
+
+  // Langkah 3 (tagihan & rekening) hanya dimuat saat menunggu pembayaran:
+  // nomor rekening freelancer tidak ditampilkan sebelum waktunya.
+  const awaitingPayment = project.status === "awaiting_payment";
+  const [billing, bank, payments] = awaitingPayment
+    ? await Promise.all([
+        getProjectBilling(project),
+        getFreelancerBankAccount(project.freelancer_id),
+        getPayments(project.id),
+      ])
+    : [null, null, []];
+  const unlocked = project.status === "paid" || project.status === "completed";
 
   const parsedTerms = contract ? ContractTermsSchema.safeParse(contract.terms) : null;
   const terms = parsedTerms?.success ? parsedTerms.data : null;
@@ -225,6 +240,25 @@ export default async function ClientProjectPage({ params }: PageProps<"/p/[token
               </div>
             </div>
           </section>
+        )}
+
+        {/* Langkah 4: lunas → file asli terbuka */}
+        {unlocked && (
+          <DownloadStep
+            token={token}
+            deliverable={deliverables.find((d) => d.client_decision === "approved")}
+          />
+        )}
+
+        {/* Langkah 3: tagihan + bukti transfer */}
+        {awaitingPayment && billing && (
+          <PaymentStep
+            token={token}
+            freelancerName={freelancerName}
+            billing={billing}
+            bank={bank}
+            payments={payments}
+          />
         )}
 
         {/* Langkah 2: preview hasil karya + keputusan klien */}
