@@ -103,7 +103,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [ ] (P1, jika sempat) anotasi titik revisi; rotasi link klien
 
 ## Fase 8 — Rilis (17–18 Des)
-- [ ] `scripts/seed.ts`: akun demo + 3 proyek (PRD bagian 10)
+- [x] `scripts/seed.ts`: akun demo + 3 proyek (PRD bagian 10)
 - [ ] `.github/workflows/keepalive.yml` aktif; secret GitHub terisi; jalankan manual sekali
 - [ ] README lengkap
 - [ ] Jalankan skill **cek-sebelum-submit**; perbaiki temuan

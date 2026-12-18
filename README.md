@@ -108,6 +108,19 @@ pnpm dev
 
 Buka http://localhost:3000.
 
+### Data demo
+
+```bash
+pnpm seed
+```
+
+Membuat ulang akun demo beserta 3 proyek di tahap berbeda: *Logo Kedai Kopi Senja* (menunggu keputusan klien), *Feed Instagram Batik Laras* (menunggu pembayaran, ada revisi berbayar), dan *Ilustrasi Buku Anak* (lunas, file asli terbuka). Link halaman klien untuk ketiganya dicetak di terminal; link ini hanya tampil sekali karena database menyimpan hash-nya saja.
+
+| Akun demo freelancer | |
+|---|---|
+| Email | `demo@karyaaman.id` |
+| Password | `DemoKarya2026!` |
+
 ## Perintah
 
 | Perintah | Fungsi |
@@ -118,6 +131,7 @@ Buka http://localhost:3000.
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | Pemeriksaan tipe TypeScript |
 | `pnpm test` | Unit test (Vitest) |
+| `pnpm seed` | Membuat ulang akun & data demo |
 | `pnpm db:types` | Membuat ulang tipe TypeScript dari skema Supabase |
 
 ## Struktur folder

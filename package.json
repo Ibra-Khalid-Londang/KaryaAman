@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "db:types": "supabase gen types typescript --remote --schema public > lib/supabase/database.types.ts && npx --yes prettier@3 --write lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --remote --schema public > lib/supabase/database.types.ts && npx --yes prettier@3 --write lib/supabase/database.types.ts",
+    "seed": "npx --yes tsx --conditions=react-server --env-file=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
