@@ -15,7 +15,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [x] Halaman `/daftar`, `/masuk`, keluar; proteksi `/dashboard/**` (middleware/proxy sesuai versi Next)
 - [x] `/api/health` (cek header `x-healthcheck-secret`, query ringan ke DB)
 - [x] `next.config`: `outputFileTracingIncludes` untuk `assets/fonts`
-- [ ] Deploy pertama ke Vercel, set env, region `sin1`
+- [x] Deploy pertama ke Vercel, set env, region `bom1` (Mumbai, mengikuti lokasi database)
 
 **Kriteria selesai:** bisa daftar → masuk → melihat dashboard kosong di URL production; `/api/health` 200 dengan secret, 401 tanpa secret.
 
@@ -56,7 +56,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [x] `POST /api/deliverables/[id]/process` (magic bytes + preview)
 - [x] `GET /api/deliverables/[id]/preview` dan `/download` (freelancer)
 - [x] Daftar versi di tab File & Revisi
-- [ ] **Deploy dan uji watermark di Vercel**
+- [x] **Deploy dan uji watermark di Vercel**
 
 **Kriteria selesai:** unggah JPG/PNG/PDF → preview ber-watermark terlihat di production; file `.exe` yang diganti nama ditolak.
 

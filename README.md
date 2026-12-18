@@ -8,6 +8,8 @@ Kontrak disetujui klien  →  Preview ber-watermark + revisi terhitung  →  Bay
 
 Isi kontrak bukan sekadar PDF. Kontrak menjadi **aturan yang dijalankan sistem**: batas revisi, biaya revisi tambahan, harga, dan syarat pembukaan file asli semuanya ditegakkan di server.
 
+**Aplikasi live:** https://karya-aman.vercel.app (akun demo ada di bagian [Data demo](#data-demo))
+
 Dibuat untuk lomba Web Application **Techcomfest 2027**, Sub-Tema 2 *Economy & Digital Empowerment*, mendukung **SDG 8: Decent Work and Economic Growth**.
 
 ## Masalah yang diselesaikan
@@ -45,7 +47,7 @@ Dibuat untuk lomba Web Application **Techcomfest 2027**, Sub-Tema 2 *Economy & D
 | Pembayaran manual (bukti transfer) dan pembukaan file asli | Selesai |
 | Pembayaran Midtrans (sandbox) | Direncanakan |
 | Kalkulator tarif wajar | Direncanakan |
-| Deploy production (Vercel) | Direncanakan |
+| Deploy production (Vercel) | Selesai |
 
 Rincian per tugas ada di [docs/TASKS.md](docs/TASKS.md).
 
