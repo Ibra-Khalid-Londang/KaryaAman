@@ -66,9 +66,6 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/client/
     return NextResponse.json({ error: "Proyek ini tidak memiliki tagihan." }, { status: 409 });
   }
 
-  // Satu pembayaran pending aktif per proyek: yang lama dianggap kedaluwarsa.
-  await admin.from("payments").update({ status: "expired" }).eq("project_id", project.id).eq("status", "pending");
-
   const { error: insertError } = await admin.from("payments").insert({
     id: paymentId,
     project_id: project.id,
@@ -85,6 +82,16 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/client/
     console.error("[bayar] gagal mencatat pembayaran:", insertError.message);
     return NextResponse.json({ error: "Bukti gagal disimpan. Coba lagi." }, { status: 500 });
   }
+
+  // Satu pembayaran pending aktif per proyek: yang lama dianggap kedaluwarsa.
+  // Dilakukan SETELAH insert berhasil. Jika urutannya dibalik, konfirmasi
+  // ganda (klik dua kali) akan menggugurkan bukti sah lalu gagal di insert.
+  await admin
+    .from("payments")
+    .update({ status: "expired" })
+    .eq("project_id", project.id)
+    .eq("status", "pending")
+    .neq("id", paymentId);
 
   await logEvent(project.id, "client", "payment_proof_uploaded", { amount: amountDue, amount_text: formatRupiah(amountDue) });
 

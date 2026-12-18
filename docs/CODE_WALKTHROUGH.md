@@ -219,6 +219,40 @@ Format tiap bagian:
 2. *"Kalau klien klik 'Minta revisi' dua kali cepat-cepat?"* — Update bersyarat `client_decision IS NULL` hanya bisa berhasil sekali; ditambah constraint unique di database.
 3. *"Kenapa tidak memakai fungsi SQL seperti di kontrak?"* — Di sini cukup update bersyarat + constraint unique: setiap langkah dijaga kondisi, dan langkah pertama dibatalkan bila langkah kedua gagal. Tidak perlu migrasi tambahan.
 
+## Fase 5 — Tagihan, bukti transfer, dan pembukaan file asli
+
+**File:**
+- `lib/billing.ts` (murni, + unit test) — `computeAmountDue()` = harga + biaya revisi tambahan × jumlah revisi berbayar; `billingBreakdown()`
+- `lib/payments.ts` (murni, + unit test) — batas 5 MB, skema zod unggah/konfirmasi/tolak, `proofPath()`
+- `lib/payment-access.ts` — `getProjectBilling()` (dihitung ulang dari database), `getPayments()`, `getFreelancerBankAccount()`
+- `app/api/client/[token]/payments/manual/route.ts` (signed upload URL) dan `.../manual/confirm/route.ts` (cek magic bytes → catat `pending`)
+- `app/api/client/[token]/deliverables/[id]/download/route.ts` — file asli, 403 sebelum lunas
+- `app/api/payments/[id]/proof/route.ts` — bukti transfer untuk freelancer (signed URL)
+- `app/dashboard/proyek/payment-actions.ts` — server action `confirmPayment`, `rejectPayment`, `completeProject`
+- `components/client/payment-step.tsx`, `proof-upload.tsx`, `download-step.tsx`; `components/dashboard/payments/*`; `components/shared/billing-summary.tsx`
+
+**Alur:**
+1. Klien menyetujui hasil → proyek `awaiting_payment`. Langkah 3 menampilkan rincian tagihan dan rekening freelancer (rekening baru dibuka pada tahap ini).
+2. Klien mengunggah bukti: server memberi signed upload URL ke `payment-proofs/{projectId}/{paymentId}.{ext}` → browser mengunggah langsung → `/confirm` membaca magic bytes, menghitung ulang tagihan, mencatat `payments` (`manual`, `pending`), lalu pembayaran pending lama menjadi `expired`.
+3. Freelancer membuka bukti, lalu **Konfirmasi** (pembayaran `paid`, proyek `paid` + `paid_at`) atau **Tolak** dengan alasan (klien melihat alasan dan bisa mengunggah ulang).
+4. Setelah lunas, langkah 4 klien menampilkan gembok terbuka dan tombol **Unduh file asli**: endpoint bertoken mengecek status `paid/completed`, hanya untuk versi yang disetujui, lalu redirect ke signed URL `originals` 60 detik dan mencatat `original_downloaded`.
+5. Freelancer menekan **Tandai selesai** → `completed`.
+
+**Keputusan desain & alasannya:**
+- **Nominal tidak pernah dari browser.** Body konfirmasi hanya `paymentId` dan tipe file; jumlah dihitung `getProjectBilling()` dari harga kontrak dan revisi `is_extra`.
+- **Baris pembayaran baru dibuat setelah bukti lolos cek isi file**, jadi freelancer tidak pernah melihat "pembayaran" tanpa bukti sah. File palsu langsung dihapus.
+- **Path bukti dibangun server dari `project.id` hasil token**, sehingga klien tidak bisa merujuk file proyek lain.
+- **Urutan "catat dulu, baru gantikan yang lama".** Bug yang ditemukan saat uji: jika pembayaran lama digantikan sebelum insert, konfirmasi ganda (klik dua kali) menggugurkan bukti yang sah lalu gagal di insert. Sekarang insert dulu (ID ganda → 409 tanpa efek samping), baru pending lain menjadi `expired`.
+- **Transisi bersyarat + pembatalan langkah.** Konfirmasi: pembayaran `pending → paid`, lalu proyek `awaiting_payment → paid`; jika langkah kedua gagal, langkah pertama dikembalikan.
+- **Path `originals` hanya keluar setelah lunas**, lewat redirect berumur 60 detik, dan hanya untuk versi yang disetujui (yang dibayar).
+
+**Uji end-to-end (22 cek):** unduh asli sebelum disetujui/sebelum lunas → 403; unggah bukti sebelum waktunya → 409; tagihan 1.650.000 (1.500.000 + 1 revisi berbayar 150.000) dan rekening tampil; HTML klien tanpa `originals`; bukti > 5 MB → 422; `.exe` sebagai bukti → 422 dan terhapus; konfirmasi tanpa file → 404; konfirmasi ganda → 409 tanpa menggugurkan bukti; tolak lewat UI → klien melihat alasan; bukti kedua dikonfirmasi lewat UI → proyek `paid`; unduh versi lain → 404; unduh versi disetujui → isi file sama persis dengan nama aslinya; tandai selesai → `completed`.
+
+**Pertanyaan juri yang mungkin + jawaban:**
+1. *"Bagaimana kalau klien mengubah nominal di request?"* — Request tidak membawa nominal; server menghitungnya dari database.
+2. *"Bagaimana kalau klien menebak link file asli sebelum bayar?"* — Path file asli tidak pernah dikirim ke klien sebelum lunas, bucket privat, dan endpoint unduh mengembalikan 403 sampai status `paid`.
+3. *"Kenapa konfirmasi manual oleh freelancer, bukan otomatis?"* — Transfer bank biasa tidak bisa diverifikasi otomatis tanpa integrasi bank; freelancer yang melihat mutasi rekeningnya. Pembayaran otomatis disiapkan lewat Midtrans (sandbox).
+
 ## Arah visual: monokrom + aksen kuning, dan landing page (`/`)
 
 **Kenapa arah ini:** dipilih user dari referensi gaya editorial "Swiss": judul besar dan rapat, panel membulat hitam/putih/abu, dan **satu** warna aksen kuning `#FFEA00`. Aset tim di `public/aset/` (ilustrasi, ikon, latar, logo "K") dibuat dengan palet yang sama. Arah sebelumnya ("kuitansi & stempel") ditinggalkan, jadi komponen `Receipt`, `Stamp`, dan utilitas `edge-perforated` dihapus.

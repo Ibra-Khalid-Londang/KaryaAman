@@ -42,7 +42,7 @@ Dibuat untuk lomba Web Application **Techcomfest 2027**, Sub-Tema 2 *Economy & D
 | Unggah karya, cek tipe file, preview ber-watermark (gambar & PDF) | Selesai |
 | Preview untuk klien, revisi terhitung, persetujuan hasil | Selesai |
 | Landing page | Selesai |
-| Pembayaran manual (bukti transfer) dan pembukaan file asli | Sedang dikerjakan |
+| Pembayaran manual (bukti transfer) dan pembukaan file asli | Selesai |
 | Pembayaran Midtrans (sandbox) | Direncanakan |
 | Kalkulator tarif wajar | Direncanakan |
 | Deploy production (Vercel) | Direncanakan |

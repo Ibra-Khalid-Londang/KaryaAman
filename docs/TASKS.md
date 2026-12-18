@@ -72,13 +72,13 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 **Kriteria selesai:** dengan `max_revisions=1, fee=0`: revisi ke-2 ditolak server; dengan `fee>0`: revisi ke-2 tercatat `is_extra` dan menambah tagihan.
 
 ## Fase 5 — Pembayaran manual & unlock (15 Des)
-- [ ] `lib/billing.ts` + unit test
-- [ ] Langkah 3 halaman klien: rincian tagihan, info rekening freelancer, upload bukti
-- [ ] Endpoint upload bukti (signed URL + konfirmasi + magic bytes)
-- [ ] Tab Pembayaran freelancer: lihat bukti, Konfirmasi / Tolak (dengan alasan)
-- [ ] Langkah 4 halaman klien: `LockState`, tombol unduh
-- [ ] `GET /api/client/[token]/deliverables/[id]/download` (403 sebelum lunas) + event
-- [ ] Freelancer: tombol "Tandai Selesai" → `completed`
+- [x] `lib/billing.ts` + unit test
+- [x] Langkah 3 halaman klien: rincian tagihan, info rekening freelancer, upload bukti
+- [x] Endpoint upload bukti (signed URL + konfirmasi + magic bytes)
+- [x] Tab Pembayaran freelancer: lihat bukti, Konfirmasi / Tolak (dengan alasan)
+- [x] Langkah 4 halaman klien: `LockState`, tombol unduh
+- [x] `GET /api/client/[token]/deliverables/[id]/download` (403 sebelum lunas) + event
+- [x] Freelancer: tombol "Tandai Selesai" → `completed`
 
 **Kriteria selesai:** alur penuh manual berhasil di production; endpoint download sebelum lunas = 403; tidak ada string `originals/` di halaman klien sebelum lunas.
 
