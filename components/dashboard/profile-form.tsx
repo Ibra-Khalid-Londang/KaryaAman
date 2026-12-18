@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Landmark, Loader2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -59,7 +59,10 @@ export function ProfileForm({ defaultValues }: Props) {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-8">
       <FieldSet>
-        <FieldLegend>Data diri</FieldLegend>
+        <FieldLegend>
+          <UserRound aria-hidden className="mr-2 inline-block size-5 align-text-bottom" />
+          Data diri
+        </FieldLegend>
         <FieldGroup>
           {text("fullName", "Nama lengkap", { autoComplete: "name" }, "Tampil di kontrak dan halaman klien.")}
           {text("profession", "Profesi", { placeholder: "Desainer logo, ilustrator, …" })}
@@ -73,7 +76,10 @@ export function ProfileForm({ defaultValues }: Props) {
       </FieldSet>
 
       <FieldSet>
-        <FieldLegend>Rekening untuk transfer manual</FieldLegend>
+        <FieldLegend>
+          <Landmark aria-hidden className="mr-2 inline-block size-5 align-text-bottom" />
+          Rekening untuk transfer manual
+        </FieldLegend>
         <FieldDescription>
           Ditampilkan ke klien hanya saat proyek menunggu pembayaran.
         </FieldDescription>

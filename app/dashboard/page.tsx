@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FolderPlus, Plus } from "lucide-react";
+import Image from "next/image";
+import { BriefcaseBusiness, Clock3, Plus, Wallet } from "lucide-react";
+import portfolio from "@/public/aset/ilustrasi/portofolio-proyek.webp";
 import { requireFreelancer } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatRupiah } from "@/lib/format";
@@ -34,9 +36,9 @@ export default async function DashboardPage() {
 
   // Ringkasan dibaca seperti kolom buku kas: label kecil, angka besar.
   const stats = [
-    { label: "Proyek berjalan", value: String(activeCount) },
-    { label: "Menunggu pembayaran", value: String(awaitingPaymentCount) },
-    { label: "Total diterima", value: formatRupiah(totalReceived) },
+    { label: "Proyek berjalan", value: String(activeCount), icon: BriefcaseBusiness },
+    { label: "Menunggu pembayaran", value: String(awaitingPaymentCount), icon: Clock3 },
+    { label: "Total diterima", value: formatRupiah(totalReceived), icon: Wallet },
   ];
 
   return (
@@ -60,7 +62,10 @@ export default async function DashboardPage() {
       <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col gap-3 rounded-xl bg-surface p-5 ring-1 ring-border last:col-span-2 sm:last:col-span-1">
-            <dt className="order-2 text-sm text-muted-foreground">{stat.label}</dt>
+            <dt className="order-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <stat.icon className="size-4 shrink-0" aria-hidden />
+              {stat.label}
+            </dt>
             <dd className="truncate text-3xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-4xl">{stat.value}</dd>
           </div>
         ))}
@@ -69,8 +74,8 @@ export default async function DashboardPage() {
       {list.length === 0 ? (
         <Empty className="rounded-xl bg-surface ring-1 ring-border">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FolderPlus aria-hidden />
+            <EmptyMedia>
+              <Image src={portfolio} alt="" sizes="(max-width: 360px) 75vw, 288px" className="w-72 max-w-full rounded-lg" />
             </EmptyMedia>
             <EmptyTitle>Belum ada proyek</EmptyTitle>
             <EmptyDescription>

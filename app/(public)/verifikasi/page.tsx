@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import contractInspection from "@/public/aset/ilustrasi/inspeksi-kontrak.webp";
 import { BadgeCheck, FileQuestion, History, Search, ShieldCheck, Clock3 } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ContractTermsSchema } from "@/lib/contract/schema";
@@ -105,6 +107,10 @@ export default async function VerifyPage({ searchParams }: PageProps<"/verifikas
             Cek
           </Button>
         </form>
+        {!raw && (
+          <Image src={contractInspection} alt="" sizes="(max-width: 576px) 90vw, 480px"
+            className="mt-6 aspect-[3/1] w-full rounded-lg object-cover" />
+        )}
 
         {raw && !valid && (
           <p className="mt-4 text-sm text-danger-strong">Kode harus 8 karakter (angka 0–9 dan huruf A–F).</p>
