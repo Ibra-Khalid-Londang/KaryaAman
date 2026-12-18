@@ -8,6 +8,8 @@ Kontrak disetujui klien  →  Preview ber-watermark + revisi terhitung  →  Bay
 
 Isi kontrak bukan sekadar PDF. Kontrak menjadi **aturan yang dijalankan sistem**: batas revisi, biaya revisi tambahan, harga, dan syarat pembukaan file asli semuanya ditegakkan di server.
 
+**Aplikasi live:** https://karya-aman.vercel.app (akun demo ada di bagian [Data demo](#data-demo))
+
 Dibuat untuk lomba Web Application **Techcomfest 2027**, Sub-Tema 2 *Economy & Digital Empowerment*, mendukung **SDG 8: Decent Work and Economic Growth**.
 
 ## Masalah yang diselesaikan
@@ -42,10 +44,10 @@ Dibuat untuk lomba Web Application **Techcomfest 2027**, Sub-Tema 2 *Economy & D
 | Unggah karya, cek tipe file, preview ber-watermark (gambar & PDF) | Selesai |
 | Preview untuk klien, revisi terhitung, persetujuan hasil | Selesai |
 | Landing page | Selesai |
-| Pembayaran manual (bukti transfer) dan pembukaan file asli | Sedang dikerjakan |
+| Pembayaran manual (bukti transfer) dan pembukaan file asli | Selesai |
 | Pembayaran Midtrans (sandbox) | Direncanakan |
 | Kalkulator tarif wajar | Direncanakan |
-| Deploy production (Vercel) | Direncanakan |
+| Deploy production (Vercel) | Selesai |
 
 Rincian per tugas ada di [docs/TASKS.md](docs/TASKS.md).
 
@@ -59,7 +61,7 @@ Rincian per tugas ada di [docs/TASKS.md](docs/TASKS.md).
 - **react-hook-form** + **zod** untuk validasi; **date-fns** (locale Indonesia)
 - **Midtrans Snap** (sandbox) untuk pembayaran online
 - **Vitest** untuk unit test
-- Hosting: Vercel (region Singapura) dan Supabase (Singapura)
+- Hosting: Vercel (region Mumbai, `bom1`) dan Supabase (Mumbai), berdekatan agar cepat
 
 Tidak memakai template UI atau website builder.
 
@@ -108,6 +110,19 @@ pnpm dev
 
 Buka http://localhost:3000.
 
+### Data demo
+
+```bash
+pnpm seed
+```
+
+Membuat ulang akun demo beserta 3 proyek di tahap berbeda: *Logo Kedai Kopi Senja* (menunggu keputusan klien), *Feed Instagram Batik Laras* (menunggu pembayaran, ada revisi berbayar), dan *Ilustrasi Buku Anak* (lunas, file asli terbuka). Link halaman klien untuk ketiganya dicetak di terminal; link ini hanya tampil sekali karena database menyimpan hash-nya saja.
+
+| Akun demo freelancer | |
+|---|---|
+| Email | `demo@karyaaman.id` |
+| Password | `DemoKarya2026!` |
+
 ## Perintah
 
 | Perintah | Fungsi |
@@ -118,6 +133,7 @@ Buka http://localhost:3000.
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | Pemeriksaan tipe TypeScript |
 | `pnpm test` | Unit test (Vitest) |
+| `pnpm seed` | Membuat ulang akun & data demo |
 | `pnpm db:types` | Membuat ulang tipe TypeScript dari skema Supabase |
 
 ## Struktur folder

@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Banknote, BriefcaseBusiness, Loader2, Repeat2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -60,7 +60,10 @@ export function ProjectForm(props: Props) {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-8">
       <FieldSet>
-        <FieldLegend>Proyek & klien</FieldLegend>
+        <FieldLegend>
+          <BriefcaseBusiness aria-hidden className="mr-2 inline-block size-5 align-text-bottom" />
+          Proyek & klien
+        </FieldLegend>
         <FieldGroup>
           <Field data-invalid={!!errors.title}>
             <FieldLabel htmlFor="title">Judul proyek</FieldLabel>
@@ -93,7 +96,10 @@ export function ProjectForm(props: Props) {
       </FieldSet>
 
       <FieldSet>
-        <FieldLegend>Harga & tenggat</FieldLegend>
+        <FieldLegend>
+          <Banknote aria-hidden className="mr-2 inline-block size-5 align-text-bottom" />
+          Harga & tenggat
+        </FieldLegend>
         <div className="grid gap-6 sm:grid-cols-2">
           <Field data-invalid={!!errors.price}>
             <FieldLabel htmlFor="price">Harga</FieldLabel>
@@ -123,7 +129,10 @@ export function ProjectForm(props: Props) {
       </FieldSet>
 
       <FieldSet>
-        <FieldLegend>Aturan revisi</FieldLegend>
+        <FieldLegend>
+          <Repeat2 aria-hidden className="mr-2 inline-block size-5 align-text-bottom" />
+          Aturan revisi
+        </FieldLegend>
         <FieldDescription>
           Aturan ini masuk ke kontrak dan dijalankan otomatis oleh sistem.
         </FieldDescription>

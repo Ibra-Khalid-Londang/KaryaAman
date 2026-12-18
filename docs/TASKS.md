@@ -15,7 +15,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [x] Halaman `/daftar`, `/masuk`, keluar; proteksi `/dashboard/**` (middleware/proxy sesuai versi Next)
 - [x] `/api/health` (cek header `x-healthcheck-secret`, query ringan ke DB)
 - [x] `next.config`: `outputFileTracingIncludes` untuk `assets/fonts`
-- [ ] Deploy pertama ke Vercel, set env, region `sin1`
+- [x] Deploy pertama ke Vercel, set env, region `bom1` (Mumbai, mengikuti lokasi database)
 
 **Kriteria selesai:** bisa daftar → masuk → melihat dashboard kosong di URL production; `/api/health` 200 dengan secret, 401 tanpa secret.
 
@@ -56,7 +56,7 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [x] `POST /api/deliverables/[id]/process` (magic bytes + preview)
 - [x] `GET /api/deliverables/[id]/preview` dan `/download` (freelancer)
 - [x] Daftar versi di tab File & Revisi
-- [ ] **Deploy dan uji watermark di Vercel**
+- [x] **Deploy dan uji watermark di Vercel**
 
 **Kriteria selesai:** unggah JPG/PNG/PDF → preview ber-watermark terlihat di production; file `.exe` yang diganti nama ditolak.
 
@@ -72,13 +72,13 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 **Kriteria selesai:** dengan `max_revisions=1, fee=0`: revisi ke-2 ditolak server; dengan `fee>0`: revisi ke-2 tercatat `is_extra` dan menambah tagihan.
 
 ## Fase 5 — Pembayaran manual & unlock (15 Des)
-- [ ] `lib/billing.ts` + unit test
-- [ ] Langkah 3 halaman klien: rincian tagihan, info rekening freelancer, upload bukti
-- [ ] Endpoint upload bukti (signed URL + konfirmasi + magic bytes)
-- [ ] Tab Pembayaran freelancer: lihat bukti, Konfirmasi / Tolak (dengan alasan)
-- [ ] Langkah 4 halaman klien: `LockState`, tombol unduh
-- [ ] `GET /api/client/[token]/deliverables/[id]/download` (403 sebelum lunas) + event
-- [ ] Freelancer: tombol "Tandai Selesai" → `completed`
+- [x] `lib/billing.ts` + unit test
+- [x] Langkah 3 halaman klien: rincian tagihan, info rekening freelancer, upload bukti
+- [x] Endpoint upload bukti (signed URL + konfirmasi + magic bytes)
+- [x] Tab Pembayaran freelancer: lihat bukti, Konfirmasi / Tolak (dengan alasan)
+- [x] Langkah 4 halaman klien: `LockState`, tombol unduh
+- [x] `GET /api/client/[token]/deliverables/[id]/download` (403 sebelum lunas) + event
+- [x] Freelancer: tombol "Tandai Selesai" → `completed`
 
 **Kriteria selesai:** alur penuh manual berhasil di production; endpoint download sebelum lunas = 403; tidak ada string `originals/` di halaman klien sebelum lunas.
 
@@ -103,8 +103,8 @@ Referensi: `docs/PRD.md`, `AGENTS.md`, `.agents/rules/`.
 - [ ] (P1, jika sempat) anotasi titik revisi; rotasi link klien
 
 ## Fase 8 — Rilis (17–18 Des)
-- [ ] `scripts/seed.ts`: akun demo + 3 proyek (PRD bagian 10)
-- [ ] `.github/workflows/keepalive.yml` aktif; secret GitHub terisi; jalankan manual sekali
+- [x] `scripts/seed.ts`: akun demo + 3 proyek (PRD bagian 10)
+- [x] `.github/workflows/keepalive.yml` aktif; secret GitHub terisi; jalankan manual sekali
 - [ ] README lengkap
 - [ ] Jalankan skill **cek-sebelum-submit**; perbaiki temuan
 - [ ] Rekam video demo (PRD bagian 11), unggah ke Drive (akses viewer)

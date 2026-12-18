@@ -15,8 +15,9 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { FlowStepper } from "@/components/shared/flow-stepper";
 import { Timeline } from "@/components/shared/timeline";
 import { DeleteProjectButton } from "@/components/dashboard/delete-project-button";
-import { TabPlaceholder } from "@/components/dashboard/tab-placeholder";
 import { FilesTab } from "@/components/dashboard/deliverables/files-tab";
+import { PaymentTab } from "@/components/dashboard/payments/payment-tab";
+import { getPayments, getProjectBilling } from "@/lib/payment-access";
 
 export const metadata: Metadata = { title: "Detail proyek" };
 
@@ -53,7 +54,11 @@ export default async function ProjectDetailPage({
       .eq("project_id", project.id)
       .in("status", ["sent", "accepted"])
       .maybeSingle(),
-    supabase.from("profiles").select("full_name, profession, whatsapp").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("profiles")
+      .select("full_name, profession, whatsapp, bank_name, bank_account_number, bank_account_name")
+      .eq("id", user.id)
+      .maybeSingle(),
     supabase
       .from("deliverables")
       .select("id, version, original_filename, mime_type, size_bytes, status, client_decision, created_at")
@@ -65,6 +70,14 @@ export default async function ProjectDetailPage({
       .eq("project_id", project.id)
       .order("round", { ascending: true }),
   ]);
+
+  // Tagihan & pembayaran baru ada setelah klien menyetujui hasil.
+  // Kepemilikan proyek sudah dicek di atas, jadi helper service role aman dipakai.
+  const hasBilling = ["awaiting_payment", "paid", "completed"].includes(project.status);
+  const [billing, payments] = hasBilling
+    ? await Promise.all([getProjectBilling(project), getPayments(project.id)])
+    : [null, []];
+  const hasBankAccount = !!(profile?.bank_name && profile.bank_account_number && profile.bank_account_name);
 
   // Snapshot dari database divalidasi lagi sebelum ditampilkan; data rusak
   // tidak boleh membuat halaman error.
@@ -212,10 +225,13 @@ export default async function ProjectDetailPage({
         </TabsContent>
 
         <TabsContent value="pembayaran" className="mt-4">
-          <TabPlaceholder
-            icon={CreditCard}
-            title="Belum ada pembayaran"
-            description="Tagihan muncul setelah klien menyetujui hasil karya."
+          <PaymentTab
+            projectId={project.id}
+            status={project.status}
+            paidAt={project.paid_at}
+            billing={billing}
+            payments={payments}
+            hasBankAccount={hasBankAccount}
           />
         </TabsContent>
 

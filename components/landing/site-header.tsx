@@ -1,13 +1,14 @@
 import Link from "next/link";
+import { FileSearch, Route, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 
 // Tautan ke section landing dan halaman publik. Disembunyikan di layar kecil
 // agar header tetap satu baris di lebar 360 px.
 const NAV_ITEMS = [
-  { href: "/#alur", label: "Alur" },
-  { href: "/#keamanan", label: "Keamanan" },
-  { href: "/verifikasi", label: "Cek kontrak" },
+  { href: "/#alur", label: "Alur", icon: Route },
+  { href: "/#keamanan", label: "Keamanan", icon: ShieldCheck },
+  { href: "/verifikasi", label: "Cek kontrak", icon: FileSearch },
 ];
 
 export function SiteHeader() {
@@ -23,8 +24,9 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-ink"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-ink"
             >
+              <item.icon className="size-4 shrink-0" aria-hidden />
               {item.label}
             </Link>
           ))}
